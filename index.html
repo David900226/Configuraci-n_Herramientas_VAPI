@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Completo - Configuración VAPI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00d4aa 0%, #4f46e5 50%, #7c3aed 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .prompt-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .prompt-text {
+            line-height: 1.8;
+            color: #34495e;
+            font-size: 1.1rem;
+        }
+
+        .config-section {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #00d4aa;
+        }
+
+        .field-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .field-value {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .json-code {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #00d4aa;
+        }
+
+        .strict-note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .inline-code {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .example-data {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #00d4aa;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .prompt-box {
+                padding: 20px;
+            }
+
+            .config-section {
+                padding: 15px;
+            }
+
+            .json-code {
+                font-size: 0.8rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- SECCIÓN 1: Configuración Herramienta Agendar Cita -->
+        <div class="section">
+            <div class="header">
+                <h1>Configuración Herramienta Agendar Cita</h1>
+            </div>
+            <div class="content">
+                <div class="prompt-box">
+                    <div class="prompt-text">
+                        <div class="config-section">
+                            <div class="field-label">Tool Name</div>
+                            <span class="field-value">agendar_cita</span>
+                            
+                            <div class="field-label">Description</div>
+                            <span class="field-value">Usa esto para consultar disponibilidad y reservar una nueva cita</span>
+                            
+                            <div class="section-title">Strict</div>
+                            <div class="strict-note">Activa esta opción</div>
+                            
+                            <div class="section-title">Parameters</div>
+                            <div class="json-code">{
+  "type": "object",
+  "properties": {
+    "Nombre": {
+      "description": "Nombre de la persona para la cita.",
+      "type": "string",
+      "default": ""
+    },
+    "Servicio": {
+      "description": "que solicita el cliente (por ejemplo: corte de cabello, color, balayage).",
+      "type": "string",
+      "default": ""
+    },
+    "Estilista": {
+      "description": "Nombre del estilista preferido para la cita (si aplica)",
+      "type": "string",
+      "default": ""
+    },
+    "Fecha_y_Hora": {
+      "description": "Día y hora programada para la cita.",
+      "type": "string",
+      "default": ""
+    },
+    "Numero_de_Telefono": {
+      "description": "Número de contacto del cliente para confirmar la cita",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "required": [
+    "Nombre",
+    "Servicio",
+    "Numero_de_Telefono",
+    "Fecha_y_Hora"
+  ]
+}</div>
+                            
+                            <div class="section-title">Server Settings</div>
+                            <div class="field-label">Server URL</div>
+                            <span class="field-value">Inserta la URL de tu Webhook</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: Configuración Herramienta Base de Datos -->
+        <div class="section">
+            <div class="header">
+                <h1>Configuración Herramienta Base de Datos</h1>
+            </div>
+            <div class="content">
+                <div class="prompt-box">
+                    <div class="prompt-text">
+                        <div class="config-section">
+                            <div class="field-label">Tool Name</div>
+                            <span class="field-value">base_datos</span>
+                            
+                            <div class="field-label">Description</div>
+                            <span class="field-value">Detalles adicionales sobre el salón de belleza, incluyendo preguntas frecuentes (FAQ) y datos de contacto</span>
+                            
+                            <div class="section-title">Knowledge Bases</div>
+                            
+                            <div class="field-label">Knowledge Base #1</div>
+                            <div style="margin-left: 20px;">
+                                <div class="field-label">Name</div>
+                                <span class="field-value">base_datos</span>
+                                
+                                <div class="field-label">Description</div>
+                                <span class="field-value">Detalles adicionales sobre el salon, incluyendo preguntas frecuentes (FAQ) y datos de contacto</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: Prompt Base de Datos (CONSULTA) -->
+        <div class="section">
+            <div class="header">
+                <h1>Prompt Base de Datos (CONSULTA)</h1>
+            </div>
+            <div class="content">
+                <div class="prompt-box">
+                    <div class="prompt-text">
+                        ChatGPT, quiero que utilices esta información y me entregues una Base de Datos adaptada y lista para usar en la herramienta CONSULTA.<br><br>
+                        
+                        Toma como referencia la siguiente Base de Datos modelo (ejemplo de estructura y redacción):<br><br>
+                        
+                        <div class="example-data">
+                            📍 <strong>Información del Negocio</strong><br>
+                            Nombre: Madison Peluquería<br>
+                            Dirección: Calle 123 #45-67, Bogotá D.C., Colombia<br>
+                            Teléfono: (601) 456 7890 · WhatsApp: +57 310 234 5678<br>
+                            Correo: contacto@madisonpeluqueria.com.co<br>
+                            Sitio web: www.madisonpeluqueria.com.co<br><br>
+                            
+                            🕒 <strong>Horario de Atención</strong><br>
+                            Lunes a Sábado: 9:00 AM – 8:00 PM<br>
+                            Sábado: Cerrado<br>
+                            Domingo: Cerrado<br><br>
+                            
+                            💇 <strong>Servicios, Precios y Duración</strong><br>
+                            Corte de mujer: $75.000 – $95.000 COP (45 min)<br>
+                            Corte de hombre: $50.000 – $65.000 COP (45 min)<br>
+                            Cepillado / Peinado: $45.000 – $60.000 COP (30 min)<br>
+                            Color completo: $120.000 – $160.000 COP (120 min)<br>
+                            Balayage / Iluminación: $180.000 – $250.000 COP (180 min)<br>
+                            Retoque de raíces: $95.000 – $120.000 COP (120 min)<br>
+                            Extensiones de cabello (con consulta): desde $400.000 COP (tiempo variable)<br>
+                            Tratamiento de keratina: $250.000 – $350.000 COP (150–180 min, según longitud de cabello)<br>
+                            Consulta: Gratis con reserva (15 min)<br><br>
+                            
+                            <em>Nota: Los precios varían según la experiencia del estilista y la longitud del cabello. El valor exacto se confirma durante la consulta.</em><br><br>
+                            
+                            👩 <strong>Estilistas</strong><br>
+                            Sofía – Estilista Master (especialista en balayage y corrección de color)<br>
+                            Ezequiel – Estilista Senior (cortes de precisión masculinos, fades, estilos clásicos)<br>
+                            Mariana – Especialista en Color (colores fantasía, rubios, iluminación)<br>
+                            Lucía – Estilista Junior (cortes y peinados accesibles, asistencia en coloraciones)<br><br>
+                            
+                            📅 <strong>Reservas y Políticas</strong><br>
+                            Se puede reservar por teléfono: (601) 456 7890<br>
+                            En línea: www.madisonpeluqueria.com.co/book<br>
+                            Atendemos sin cita previa, pero recomendamos reservar.<br><br>
+                            
+                            <strong>Políticas:</strong><br>
+                            Cancelaciones: Notificar con al menos 24 horas de anticipación.<br>
+                            Retrasos: Más de 15 minutos de retraso puede requerir reprogramación.<br>
+                            Inasistencia: Se cobra el 50% del valor del servicio.<br><br>
+                            
+                            🎁 <strong>Promociones y Membresías</strong><br>
+                            Clientes nuevos: 15% de descuento en cualquier servicio de color.<br>
+                            Programa de referidos: Gana $20.000 COP en crédito cuando un amigo reserve su primera cita.<br>
+                            Membresía VIP Blowout: $150.000 COP/mes para cepillados ilimitados (solo martes a jueves).<br><br>
+                            
+                            🛍️ <strong>Productos</strong><br>
+                            Marcas en venta: Oribe, Kevin Murphy, Olaplex.<br>
+                            Fidelidad: Compra 5 productos y recibe 1 gratis.<br><br>
+                            
+                            🔄 <strong>Preguntas Frecuentes (FAQ)</strong><br>
+                            ¿Aceptan clientes sin cita previa? → Sí, pero recomendamos reservar para asegurar el espacio.<br>
+                            ¿Ofrecen servicios de color el mismo día? → Depende de la disponibilidad del estilista. La mayoría de los servicios de color requieren consulta previa.<br>
+                            ¿Qué métodos de pago aceptan? → Tarjeta de crédito, débito y efectivo.<br>
+                            ¿Hacen peinados para novias? → Sí, ofrecemos paquetes tanto en el salón como a domicilio. Las cotizaciones se entregan bajo solicitud.<br>
+                            ¿Hay parqueadero disponible? → Sí, parqueo en la calle (con pago) y parqueaderos públicos cercanos.<br>
+                            ¿Puedo solicitar un estilista específico? → Sí, puedes elegir tu estilista preferido al momento de reservar.<br>
+                        </div>
+                        
+                        ---<br><br>
+                        
+                        <strong>Ahora adapta esta misma estructura a mi negocio con los siguientes datos:</strong><br><br>
+                        
+                        - Nombre del negocio: <span class="inline-code">{{nombre_negocio}}</span><br>
+                        - Dirección: <span class="inline-code">{{direccion}}</span><br>
+                        - Teléfono: <span class="inline-code">{{telefono}}</span><br>
+                        - WhatsApp: <span class="inline-code">{{whatsapp}}</span><br>
+                        - Correo: <span class="inline-code">{{email}}</span><br>
+                        - Sitio web: <span class="inline-code">{{sitio_web}}</span><br>
+                        - Horario: <span class="inline-code">{{horario}}</span><br>
+                        - Servicios: <span class="inline-code">{{lista_servicios}}</span><br>
+                        - Profesionales: <span class="inline-code">{{lista_profesionales}}</span><br>
+                        - Reservas y políticas: <span class="inline-code">{{detalle_politicas}}</span><br>
+                        - Promociones/membresías: <span class="inline-code">{{detalle_promociones}}</span><br>
+                        - Productos: <span class="inline-code">{{detalle_productos}}</span><br>
+                        - Preguntas frecuentes: <span class="inline-code">{{detalle_faq}}</span><br><br>
+                        
+                        <strong>Respeta siempre la misma estructura, formato y estilo de redacción de la Base de Datos modelo.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
